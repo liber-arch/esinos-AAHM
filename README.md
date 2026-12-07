@@ -94,6 +94,6 @@ Suivez ensuite les options du menu interactif pour tester l'ordonnanceur, le ges
 ---
 
 ## Organisation de l'équipe et soutenance
-- **Groupe** : 3 à 4 étudiants du même groupe de TP (ESIN / UIR)[span_28].
-- **Format de la soutenance** : pendant la séance de TP (15 min max par groupe), avec tirage aléatoire de **4 cartes** (**2 CODE** et **2 CONCEPT**) ; chaque membre doit maîtriser les deux aspects[span_29]nothing.
+- **Groupe** : 3 à 4 étudiants du même groupe de TP (ESIN / UIR).
+- **Format de la soutenance** : pendant la séance de TP (15 min max par groupe), avec tirage aléatoire de **4 cartes** (**2 CODE** et **2 CONCEPT**) ; chaque membre doit maîtriser les deux aspects.
 - **Auteurs** : ALI BEROUAYEL / HAMZA LAHMAMI / AYMEN KUMHANG / MOHAMED AMINE ESSANNARHI
