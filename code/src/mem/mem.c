@@ -2,7 +2,7 @@
 #include "mem.h"
 #include "saisie.h"
 
-#define TAILLE_PAGE 4 /*taille d'une page (et d'un cadre) en octets, comme dans l'exemple du cours (diapo 36)*/
+#define TAILLE_PAGE 4 /*taille d'une page (et d'un cadre) en octets*/
 #define NB_PAGES 8 /*nombre de pages dans l'espace logique (adresses logiques 0 a 31)*/
 #define MAX_CADRES 8 /*nombre maximum de cadres pour la simulation*/
 #define TAILLE_TLB 3 /*nombre d'entrees dans la TLB*/

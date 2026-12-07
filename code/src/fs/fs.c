@@ -187,7 +187,7 @@ static int supprimer_fichier(Disque *d, const char *nom) {
 
     for (int k = 0;k < Max_Blocs_Fichier; k++){/*on parcourt les blocs de l'inode*/
         int b = d->inodes[n].blocs[k];/*on stock l'indice du bloc*/
-        if (b != 1){
+        if (b != -1){
             d->bitmap[b] = 0;/*on montre que l'emplacement est vide sur la bitmap*/
             d->inodes[n].blocs[k] = -1;/*on montre que le bloc est vide*/
         }
