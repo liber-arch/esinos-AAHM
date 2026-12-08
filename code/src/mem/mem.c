@@ -6,18 +6,18 @@
 #define NB_PAGES 8 /*nombre de pages dans l'espace logique (adresses logiques 0 a 31)*/
 #define MAX_CADRES 8 /*nombre maximum de cadres pour la simulation*/
 #define TAILLE_TLB 3 /*nombre d'entrees dans la TLB*/
-#define T_MEM 10 /*temps d'un acces memoire en ns (comme dans le cours, diapo 56)*/
-#define NB_REFS_COURS 20 /*nombre de references dans la suite du cours*/
+#define T_MEM 10 /*temps d'un acces memoire en ns */
+#define NB_REFS_COURS 20 /*nombre de references dans la suite classique*/
 #define NB_REFS_BELADY 12 /*nombre de references dans la suite de Belady*/
 #define NB_ACCES_TLB 20 /*nombre d'acces dans la demo de la TLB*/
 
 typedef enum { FIFO, LRU, OPTIMAL } AlgoMem; /*les algorithmes de remplacement de page*/
 
-static const int refs_cours[NB_REFS_COURS] = {7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1}; /*suite de references du cours (20 references)*/
-static const int refs_belady[NB_REFS_BELADY] = {1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5}; /*suite qui montre l'anomalie de Belady (12 references)*/
-static const int table_pages[NB_PAGES] = {5, 6, 1, 2, -1, -1, -1, -1}; /*table des pages : pages 0 a 3 comme la diapo 36, les autres absentes (-1 = bit de validite a 0, diapo 60)*/
+static const int refs_classique[NB_REFS_COURS] = {7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1}; /*suite d'exemple classique*/
+static const int refs_belady[NB_REFS_BELADY] = {1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5}; /*suite qui montre l'anomalie de Belady (cas particulier)*/
+static const int table_pages[NB_PAGES] = {5, 6, 1, 2, -1, -1, -1, -1}; /*table des pages */
 
-static void traduire_adresse(void) { /*fonction pour traduire une adresse logique en adresse physique comme la MMU (diapos 31-32)*/
+static void traduire_adresse(void) { /*fonction pour traduire une adresse logique en adresse physique comme la MMU */
     int adresse;
     printf("\nTable des pages :\n");
     for (int i = 0; i < NB_PAGES; i++) {
@@ -42,7 +42,7 @@ static void traduire_adresse(void) { /*fonction pour traduire une adresse logiqu
     printf("3. Adresse physique = f x taille + d = %d x %d + %d = %d\n", f, TAILLE_PAGE, d, f * TAILLE_PAGE + d); /*on calcule et on affiche l'adresse physique*/
 }
 
-static int chercher(const int cadres[], int nb, int page) { /*fonction pour trouver le cadre qui contient une page dans la table des cadres (diapo 48), page = -1 pour un cadre libre*/
+static int chercher(const int cadres[], int nb, int page) { /*fonction pour trouver le cadre qui contient une page dans la table des cadres, page = -1 pour un cadre libre*/
     for (int i = 0; i < nb; i++) {
         if (cadres[i] == page) { /*on compare la page du cadre avec la page cherchee*/
             return i; /*si on trouve la page on retourne l'indice du cadre*/
@@ -102,7 +102,7 @@ static void afficher_cadres(const int cadres[], int nb) { /*fonction pour affich
     printf(" ]");
 }
 
-static void simuler(AlgoMem algo, const int refs[], int n, int nb) { /*fonction pour simuler le remplacement de pages (choix du cadre lors d'un defaut de page, diapo 61)*/
+static void simuler(AlgoMem algo, const int refs[], int n, int nb) { /*fonction pour simuler le remplacement de pages */
     int cadres[MAX_CADRES];
     int arrivee[MAX_CADRES];
     int dernier_usage[MAX_CADRES];
@@ -154,7 +154,7 @@ static void simuler(AlgoMem algo, const int refs[], int n, int nb) { /*fonction 
 static void lancer_remplacement(AlgoMem algo) { /*fonction pour choisir la suite et le nombre de cadres puis lancer la simulation*/
     int suite;
     int nb;
-    printf("\n1. Suite du cours : 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1\n");
+    printf("\n1. Suite classique : 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1\n");
     printf("2. Suite de Belady : 1 2 3 4 1 2 5 1 2 3 4 5\n");
     if (!lire_entier("Suite : ", 1, 2, &suite)) { /*on lit le choix de la suite, on arrete si Ctrl+D*/
         return;
@@ -163,17 +163,17 @@ static void lancer_remplacement(AlgoMem algo) { /*fonction pour choisir la suite
         return;
     }
     if (suite == 1) {
-        simuler(algo, refs_cours, NB_REFS_COURS, nb); /*on simule avec la suite du cours*/
+        simuler(algo, refs_classique, NB_REFS_COURS, nb); /*on simule avec la suite du cours*/
     } else {
         simuler(algo, refs_belady, NB_REFS_BELADY, nb); /*on simule avec la suite de Belady*/
     }
 }
 
-static void demo_tlb(void) { /*fonction pour simuler une TLB et calculer l'EAT comme dans le cours (diapos 53-56)*/
+static void demo_tlb(void) { /*fonction pour simuler une TLB et calculer l'EAT */
     int acces[NB_ACCES_TLB] = {0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 3, 1, 2, 3, 1, 2, 3, 1}; /*suite fixe de pages accedees*/
     int n = NB_ACCES_TLB;
     int tlb[TAILLE_TLB];
-    int prochaine = 0; /*indice de la prochaine entree a remplacer (tourniquet)*/
+    int prochaine = 0; /*indice de la prochaine entree a remplacer */
     int succes = 0;
     for (int i = 0; i < TAILLE_TLB; i++) { /*on initialise la TLB a vide*/
         tlb[i] = -1;
@@ -193,7 +193,7 @@ static void demo_tlb(void) { /*fonction pour simuler une TLB et calculer l'EAT c
     }
     double h = (double)succes / n; /*on calcule le taux de succes*/
     printf("Taux de succes h = %d / %d = %.2f\n", succes, n, h);
-    printf("Temps en cas de succes = 1 acces memoire = %d ns\n", T_MEM); /*la recherche dans la TLB est gratuite (diapo 56)*/
+    printf("Temps en cas de succes = 1 acces memoire = %d ns\n", T_MEM); /*la recherche dans la TLB est gratuite */
     printf("Temps en cas d'echec = 2 acces memoire = %d ns\n", 2 * T_MEM); /*un acces a la table des pages puis un acces a la donnee*/
     double eat = h * T_MEM + (1 - h) * (2 * T_MEM); /*on calcule le temps d'acces effectif*/
     printf("EAT = %.2f x %d + %.2f x %d = %.2f ns\n", h, T_MEM, 1 - h, 2 * T_MEM, eat);
