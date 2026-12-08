@@ -2,7 +2,7 @@
 Mini noyau simulé en C, le programme regroupe trois parties dans un même menu : un ordonnanceur de processus, un gestionnaire de mémoire et un petit système de fichiers.
 
 ## Structure du dépot
-
+```text
 README.md
 report.pdf               rapport du projet
 demo.mp4                 vidéo de démonstration
@@ -18,7 +18,7 @@ code/
     ├── mem/             gestion de la mémoire (mem.c)
     ├── fs/              système de fichiers (fs.c)
     └── util/            saisie.c : lecture d'un entier au clavier
-
+```
 
 ## Prérequis
 
